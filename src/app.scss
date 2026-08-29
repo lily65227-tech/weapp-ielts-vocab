@@ -1,0 +1,81 @@
+@use 'tailwindcss/base';
+@use 'tailwindcss/components';
+@use 'tailwindcss/utilities';
+
+@layer base {
+  :root {
+    /* 背景：极浅暖灰，模拟纸张质感 */
+    --background: 40 20% 97%;
+    --foreground: 220 30% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 12%;
+    /* 主色：深海蓝 */
+    --primary: 220 77% 28%;
+    --primary-glow: 220 60% 52%;
+    --primary-foreground: 0 0% 98%;
+    /* 次要色 */
+    --secondary: 220 20% 94%;
+    --secondary-foreground: 220 30% 20%;
+    --muted: 220 15% 92%;
+    --muted-foreground: 220 15% 42%;
+    --accent: 220 40% 90%;
+    --accent-foreground: 220 77% 28%;
+    /* 强调色：砖红（错误/不认识） */
+    --destructive: 4 72% 44%;
+    --destructive-foreground: 0 0% 98%;
+    /* 成功色：柔和绿 */
+    --success: 142 60% 36%;
+    --success-foreground: 0 0% 98%;
+    --border: 220 20% 88%;
+    --input: 220 20% 88%;
+    --ring: 220 60% 52%;
+    --radius: 0.25rem;
+    /* 渐变 */
+    --gradient-primary: linear-gradient(135deg, hsl(220 77% 28%), hsl(220 60% 42%));
+    --gradient-subtle: linear-gradient(180deg, hsl(220 40% 96%), hsl(40 20% 97%));
+    --shadow-elegant: 0 8px 24px -8px hsl(220 77% 28% / 0.25);
+    --shadow-card: 0 2px 12px 0 hsl(220 20% 60% / 0.12);
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+  .bg-gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  /* 拼写错误震动动画 */
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+  .shake {
+    animation: shake 0.4s ease-in-out;
+  }
+  /* 淡入动画 */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+}
